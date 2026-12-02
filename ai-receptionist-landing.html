@@ -494,11 +494,64 @@ section.dark{padding:56px 0}
 .chip.cap.chk::before{content:"!"}
 .mock.anim .f2{transition:opacity .45s var(--ease),transform .55s cubic-bezier(.3,1.5,.5,1)}
 .mock.anim:not(.sheet) .f2{opacity:0;transform:translateY(12px) scale(.94)}
+
+/* hero call screen: two speakers with live voice bars, captions, call controls */
+.spk-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.spk{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:16px 10px 12px;border-radius:14px;background:var(--bg);border:1px solid var(--bd2);transition:background .3s,border-color .3s,box-shadow .3s}
+.spk b{color:var(--ink);font-size:14px;margin-top:8px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.spk small{color:var(--mut);font-size:12px}
+.spk-av{position:relative;display:grid;place-items:center;width:52px;height:52px}
+.spk-av::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--g3);opacity:0}
+.spk.on .spk-av::before{animation:hj-ring 1.4s ease-out infinite}
+.spk-av .mark{width:48px;height:48px;border-radius:14px;box-shadow:0 6px 14px -6px rgba(30,91,67,.7),inset 0 1px 0 rgba(255,255,255,.25)}
+.spk-av .mark i:nth-child(1),.spk-av .mark i:nth-child(5){height:9px}.spk-av .mark i:nth-child(2),.spk-av .mark i:nth-child(4){height:16px}.spk-av .mark i:nth-child(3){height:23px}
+.spk-av .mark::after{display:none}
+.ini{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#DDE5E0;color:var(--sub);font-weight:900;font-size:16px;letter-spacing:.02em}
+.ini .ic{width:20px;height:20px}
+.spk.on{background:#fff;border-color:#BFE3CF;box-shadow:0 10px 22px -16px rgba(30,91,67,.6)}
+.vb{display:flex;align-items:center;justify-content:center;gap:3px;height:22px;margin-top:8px}
+.vb i{width:3px;height:4px;border-radius:3px;background:#C9D3CD;transition:background .3s}
+.spk.on .vb i{background:var(--g3);animation:hj-vb .9s ease-in-out infinite}
+.spk.cl.on .vb i{background:#7E8F86}
+.spk.on .vb i:nth-child(2n){animation-duration:.7s}.spk.on .vb i:nth-child(3n){animation-duration:1.1s}
+.spk.on .vb i:nth-child(1){animation-delay:-.2s}.spk.on .vb i:nth-child(4){animation-delay:-.5s}.spk.on .vb i:nth-child(6){animation-delay:-.35s}.spk.on .vb i:nth-child(8){animation-delay:-.6s}
+@keyframes hj-vb{0%,100%{height:4px}50%{height:20px}}
+.capt{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;overflow:hidden;padding:2px 2px 0}
+.capt-l{display:inline-flex;align-items:center;gap:6px;margin-bottom:auto;color:var(--mut);font-size:12px;font-weight:700}
+.capt-l .ic{width:14px;height:14px}
+.capt p{margin:0;line-height:1.45}
+.capt p b{display:block;font-size:10.5px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;margin-bottom:2px}
+.capt-prev{color:#9AA8A1;font-size:13.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.capt-prev b{color:#A9B6AF}
+.capt-prev .w{animation:none;opacity:1}
+.capt-prev{display:block!important;flex-shrink:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.capt-now{flex-shrink:0}
+.st-call .spk{padding:12px 10px 10px}
+.st-call .spk b{margin-top:6px}
+.st-call .vb{margin-top:5px;height:18px}
+.st-call{gap:10px}
+.capt-prev b{display:inline;margin-right:6px;font-size:10.5px}
+.capt-now{color:var(--ink);font-size:16px;font-weight:700;min-height:3em}
+.capt-now b.ai{color:var(--g)}.capt-now b.cl{color:var(--mut)}
+.capt-now .w{opacity:0;animation:hj-w .25s ease forwards}
+@keyframes hj-w{to{opacity:1}}
+.capt-now.end{color:var(--mut);font-size:14px}
+.ctl{display:flex;justify-content:center;gap:14px}
+.ctl span{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#EEF1EF;color:var(--sub)}
+.ctl .ic{width:18px;height:18px}
+.ctl .end{background:#D9534F;color:#fff;width:52px;border-radius:999px}
+.ctl .end .ic{transform:rotate(135deg)}
+.hero-win.ended .ctl .end{background:#A9B6AF}
+.hero-win.ended .spk{background:var(--bg);border-color:var(--bd2);box-shadow:none}
+.st-call .cl-cap{padding-top:10px}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><path d="M6 5h.01M12 5h.01M18 5h.01M6 11h.01M12 11h.01M18 11h.01M6 17h.01M12 17h.01M18 17h.01" stroke-width="3.2"/></symbol>
+  <symbol id="i-vol" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
@@ -586,10 +639,15 @@ section.dark{padding:56px 0}
         </div>
         <div class="stage st-call" aria-hidden="true">
           <div class="cl-top"><span class="cl-live"><span class="dot"></span><b class="cl-state">Live call</b> · 0412 555 318</span><span class="cl-time" id="heroTime">0:00</span></div>
-          <div class="cl-log" id="heroLog"></div>
+          <div class="spk-row">
+            <div class="spk ai" id="spkAi"><span class="spk-av"><span class="mark"><i></i><i></i><i></i><i></i><i></i></span></span><b>Shrobon AI</b><small>Receptionist</small><span class="vb" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+            <div class="spk cl" id="spkCl"><span class="spk-av"><span class="ini" id="clIni"><svg class="ic"><use href="#i-phone"/></svg></span></span><b id="clName">0412 555 318</b><small>Caller · Mobile</small><span class="vb" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+          </div>
+          <div class="capt" id="heroCapt"><span class="capt-l"><svg class="ic"><use href="#i-chat"/></svg>Live transcript</span><p class="capt-prev" id="captPrev"></p><p class="capt-now" id="captNow"></p></div>
           <div class="cl-cap"><span class="lbl">Captured</span><div class="cl-chips">
             <span class="chip cap" data-f="name">Name</span><span class="chip cap" data-f="suburb">Suburb</span><span class="chip cap" data-f="service">Service</span><span class="chip cap" data-f="email">Email</span><span class="chip cap" data-f="timing">Timing</span>
           </div></div>
+          <div class="ctl" aria-hidden="true"><span><svg class="ic"><use href="#i-mic"/></svg></span><span><svg class="ic"><use href="#i-grid"/></svg></span><span><svg class="ic"><use href="#i-vol"/></svg></span><span class="end"><svg class="ic"><use href="#i-phone"/></svg></span></div>
         </div>
         <div class="stage st-mail mail-pad">
           <div>
@@ -975,9 +1033,10 @@ document.addEventListener('click',e=>{if(e.defaultPrevented||e.button!==0||e.met
 if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('js');
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
 document.querySelectorAll('[data-reveal]').forEach(el=>io.observe(el))}
-/* hero journey: the call arrives, the AI answers and asks the lead questions, then the email and Sheet row land */
+/* hero journey: the call rings, the AI answers and asks the lead questions on a live call, then the email and Sheet row land */
 (()=>{const mock=document.getElementById('heroMock'),win=document.getElementById('heroWin');if(!win||matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
-const log=document.getElementById('heroLog'),time=document.getElementById('heroTime'),url=document.getElementById('heroUrl'),state=win.querySelector('.cl-state'),chips=f=>win.querySelector('.cap[data-f="'+f+'"]');
+const $=id=>document.getElementById(id),time=$('heroTime'),url=$('heroUrl'),state=win.querySelector('.cl-state'),spk={ai:$('spkAi'),cl:$('spkCl')},prev=$('captPrev'),now=$('captNow'),clName=$('clName'),clIni=$('clIni'),chips=f=>win.querySelector('.cap[data-f="'+f+'"]');
+const PHONE=clIni.innerHTML;
 const LINES=[['ai',"Hi, you've reached Luxury Design Painting. I'm an AI assistant and this call is recorded. How can I help?"],
 ['cl',"Hi, I'd like a quote to paint the outside of my house."],
 ['ai',"Happy to help. Can I take your name?"],['cl',"Sarah Mitchell.",'name'],
@@ -986,22 +1045,26 @@ const LINES=[['ai',"Hi, you've reached Luxury Design Painting. I'm an AI assista
 ['ai',"Let me spell that back: s-a-r-a-h dot m at example dot com. Is that right?"],['cl',"Yes, I think so.",'email'],
 ['ai',"Do you have a preferred timing for the work?"],['cl',"Before Christmas, if possible.",'timing'],
 ['ai',"Thanks, Sarah. Luxury Design Painting will be in touch with your quote."]];
+const WHO={ai:'Shrobon AI',cl:'Caller'};
 win.classList.add('anim');mock.classList.add('anim');
-let timers=[],running=false,t0=0,clock=null;const at=(ms,fn)=>timers.push(setTimeout(fn,ms));
+let timers=[],running=false,t0=0,clock=null,callMs=1;const at=(ms,fn)=>timers.push(setTimeout(fn,ms));
 const fmt=sec=>Math.floor(sec/60)+':'+String(Math.floor(sec%60)).padStart(2,'0');
-const reset=()=>{timers.forEach(clearTimeout);timers=[];clearInterval(clock);running=false;log.innerHTML='';time.textContent='0:00';state.textContent='Live call';
-win.classList.remove('answered','ended');mock.classList.remove('sheet');win.querySelectorAll('.cap').forEach(c=>c.classList.remove('got','chk'));win.dataset.stage='ring';url.textContent='Incoming call'};
-const bubble=(who,html)=>{const b=document.createElement('div');b.className='hb '+who;b.innerHTML='<small>'+(who==='ai'?'Shrobon AI':'Caller')+'</small>'+html;log.appendChild(b);return b};
+const speaking=w=>{spk.ai.classList.toggle('on',w==='ai');spk.cl.classList.toggle('on',w==='cl')};
+const reset=()=>{timers.forEach(clearTimeout);timers=[];clearInterval(clock);running=false;time.textContent='0:00';state.textContent='Live call';prev.innerHTML='';now.innerHTML='';now.className='capt-now';speaking(null);
+clName.textContent='0412 555 318';clIni.innerHTML=PHONE;win.classList.remove('answered','ended');mock.classList.remove('sheet');win.querySelectorAll('.cap').forEach(c=>c.classList.remove('got','chk'));win.dataset.stage='ring';url.textContent='Incoming call'};
+const say=(who,text)=>{if(now.innerHTML)prev.innerHTML=now.innerHTML;const words=text.split(' ');
+now.innerHTML='<b class="'+who+'">'+WHO[who]+'</b>'+words.map((w,i)=>'<span class="w" style="animation-delay:'+(i*95)+'ms">'+w+'</span>').join(' ');return words.length*95};
 const play=()=>{reset();running=true;let t=2200;
 at(t,()=>win.classList.add('answered'));t+=1100;
-at(t,()=>{win.dataset.stage='call';url.textContent='Live call';t0=Date.now();clock=setInterval(()=>{time.textContent=fmt(Math.min(192,(Date.now()-t0)/callMs*192))},250)});t+=500;
+at(t,()=>{win.dataset.stage='call';url.textContent='Live call';t0=Date.now();clock=setInterval(()=>{time.textContent=fmt(Math.min(192,(Date.now()-t0)/callMs*192))},250)});t+=600;
 const start=t;
-LINES.forEach(([who,text,fields])=>{const typing=who==='ai'?750:550;let b;
-at(t,()=>{b=bubble(who,'<span class="hd"><i></i><i></i><i></i></span>')});
-at(t+typing,()=>{b.lastChild.replaceWith(document.createTextNode(text));if(fields)fields.split(' ').forEach(f=>chips(f).classList.add(f==='email'?'chk':'got'))});
-t+=typing+Math.min(1900,550+text.length*20)});
-const callMs=t-start;
-at(t,()=>{clearInterval(clock);time.textContent='3:12';state.textContent='Call ended';win.classList.add('ended');bubble('end','');log.lastChild.textContent='Call ended · 3:12 · Saving the call…'});t+=1700;
+LINES.forEach(([who,text,fields])=>{const dur=Math.max(1400,text.split(' ').length*95+900);
+at(t,()=>{speaking(who);say(who,text)});
+at(t+dur-500,()=>{if(fields)fields.split(' ').forEach(f=>chips(f).classList.add(f==='email'?'chk':'got'));if(fields&&fields.includes('name')){clName.textContent='Sarah Mitchell';clIni.textContent='SM'}});
+at(t+dur-250,()=>speaking(null));
+t+=dur+250});
+callMs=t-start;
+at(t,()=>{clearInterval(clock);time.textContent='3:12';state.textContent='Call ended';win.classList.add('ended');speaking(null);prev.innerHTML=now.innerHTML;now.className='capt-now end';now.textContent='Call ended · 3:12 · Saving the call…'});t+=1800;
 at(t,()=>{win.dataset.stage='mail';url.textContent='Inbox'});t+=1300;
 at(t,()=>mock.classList.add('sheet'));t+=8000;
 at(t,play)};
